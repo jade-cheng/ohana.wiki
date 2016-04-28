@@ -14,7 +14,7 @@ We denote `C` as the covariance matrix to be inferred.  We denote the allele fre
 
 We root the covariance matrix to avoid multiple likelihood optima and obtain `C'`.  We formulate the log likelihood analytically as above.
 
-    nemeco --help
+    $ nemeco --help
     USAGE
     nemeco [options] <g-matrix> <f-matrix>
 
