@@ -4,7 +4,7 @@ This project is directed by [Dr. Rasmus Nielsen](http://www.nielsenlab.org/) at 
 
 The current release of `ʻOhana` contains five programs: `qpas`, `cpax`, `nemeco`, `selscan`, and `convert`.
 
-* `qpas` and `cpax` perform structure inference using genotype observations or genotype likelihoods.  We recommend using `qpas` as it achieves better likelihood in our benchmark tests.
+* `qpas` and `cpax` perform structure inference using genotype observations or genotype likelihoods.  We recommend using `qpas` as it achieves better likelihoods in benchmark tests.
 
 * `nemeco` infers population variances and covariances assuming components are rooted at one of the populations.
 
