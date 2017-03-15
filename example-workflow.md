@@ -47,6 +47,22 @@ For genotype likelihoods, first prepare the data in beagle format; then convert 
     2      0        0        0.000053 0.999946 0.000001 0.333333 0.333333 0.333333
 
     $ convert bgl2lgm ./sample.bgl ./g.lgm
+    $ cat ./g.lgm | cut -c1-25
+    2 3
+    0.000133    1e-06       5.3e-05
+    0.333333    0.333333    0.33333
+    : 
+
+    2 3
+    0.333287    0.998406    0.99994
+    0.333333    0.333333    0.33333
+    : 
+
+    2 3
+    0.66658     0.001593    1e-06
+    0.333333    0.333333    0.33333
+    : 
+
     $ qpas ./g.lgm -k 4 -qo ./q.matrix -fo ./f.matrix -mi 5
     seed: 2236408223
 
