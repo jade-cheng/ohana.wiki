@@ -6,6 +6,12 @@ A typical workflow of genetic data analysis using `Ohana` starts with structure 
     BDV03    BDV03   0   0   0   -9   2 2   2 2   1 2   2 2   2 2   2 2
 
     $ convert ped2dgm ./sample.ped ./g.dgm
+    $ head -n 4 ./g.dgm  | cut -c1-12
+    3 6
+    0 0 0 0 0 1
+    0 1 0 0 0 0
+    0 0 0 0 0 1
+
     $ qpas ./g.dgm -k 4 -qo q.matrix -fo f.matrix -mi 5
     seed: 2978325876
 
