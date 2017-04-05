@@ -1,4 +1,4 @@
-A typical workflow of genetic data analysis using `Ohana` starts with structure inference with `qpas` using either genotype observations or genotype likelihoods.  For genotype observations, we first prepare the data with Plink including the `--recode12 --geno 0.0 --tab` flags.  We then convert the .ped file to a .dgm file, which is used by `qpas`.
+A typical workflow of genetic data analysis using `Ohana` starts with structure inference with `qpas` using either genotype observations or genotype likelihoods.  For genotype observations, we first prepare the data with Plink including the `--recode12 --tab` flags.  We then convert the .ped file to a .dgm file, which is used by `qpas`.
 
     $ head -n 3 sample.ped | cut -f1-12
     BDV01    BDV01   0   0   0   -9   2 2   2 2   1 2   2 2   2 2   2 2
