@@ -1,5 +1,5 @@
 ## Question:
-I get the following error message when I tried to run Ohana's programs.
+I get the following error message when I try to run Ohana's programs.
 
     error while loading shared libraries: libopenblas.so.0:
     cannot open shared object file: No such file or directory
@@ -7,60 +7,69 @@ I get the following error message when I tried to run Ohana's programs.
 ## Answer:
 This error message seems to indicate Ohana built successfully, but the operating system is unable to find the OpenBLAS shared libraries when programs execute.  It's likely that the operating system hasn't been configured to search for OpenBLAS libraries.
 
-Assuming you're running Linux and that OpenBLAS is installed to `/opt/openblas`, could may try the following before running Ohana's programs.
+Assuming you're running Linux and that OpenBLAS is installed to `/opt/OpenBLAS`, try the following before running Ohana's programs.
 
-    $ export LD_LIBRARY_PATH=/opt/openblas/lib:$LD_LIBRARY_PATH
+    $ export LD_LIBRARY_PATH=/opt/OpenBLAS/lib:$LD_LIBRARY_PATH
 
 With any luck, that will eliminate the error about `libopenblas.so.0`.  To make the change permanent, you can add an entry to your dynamic linker's configuration.  On most systems, that's done by adding a file, containing the path to your library, to a new file in the `/etc/ld.so.conf.d` directory and then refreshing the cache.  For example,
 
-    $ echo /opt/openblas/lib | sudo tee -a /etc/ld.so.conf.d/openblas.conf
+    $ echo /opt/OpenBLAS/lib | sudo tee -a /etc/ld.so.conf.d/openblas.conf
     $ sudo ldconfig
 
 ## Question:
-How do I install OpenBLAS and Ohana in a user home directory on a Linux server?
+How do I install OpenBLAS and Ohana in a user's home directory on a Linux workstation?
 
 ## Answer:
-First, because I'm not going to install this globally, I have a few environment variables I set up in my bash profile:
+First, if necessary, I would create a few directories (`bin`, `lib`, `opt`, and `src`) in the user's home directory and export some environment variables (`PATH`, `LD_LIBRARY_PATH`, and `LIBRARY_PATH`) from the user's bash profile:
 
-    $ ls
-    bin  lib  opt  src
+    $ ls $HOME
+    bin lib opt src ...
 
-    $ cat .bash_profile
+    $ cat $HOME/.bash_profile
     export PATH=$HOME/bin:$PATH
     export LD_LIBRARY_PATH=$HOME/lib:$LD_LIBRARY_PATH
     export LIBRARY_PATH=$HOME/lib:$LIBRARY_PATH
 
-Next, I built OpenBLAS:
+Next, I would make sure `gfortran` is installed and then build OpenBLAS:
 
-    ~/src$ git clone https://github.com/xianyi/OpenBLAS.git
+    $ which gfortran
+    /usr/bin/gfortran
+
+    $ cd $HOME/src
+    $ git clone https://github.com/xianyi/OpenBLAS.git
     :
-    ~/src/OpenBLAS$ make PREFIX=$HOME/opt/OpenBLAS
+
+    $ cd $HOME/src/OpenBLAS
+    $ make PREFIX=$HOME/opt/OpenBLAS
     :
-    ~/src/OpenBLAS$ make PREFIX=$HOME/opt/OpenBLAS install
+
+    $ make PREFIX=$HOME/opt/OpenBLAS install
     :
 
-I then make links to the OpenBLAS libraries in my `$HOME/lib` directory.
+I would then make links to the OpenBLAS libraries in the `$HOME/lib` directory.
 
-    ~/lib$ find $HOME/opt/OpenBLAS/lib/lib* -exec ln -s {} \;
-
-    ~/lib$ ls
+    $ cd $HOME/lib
+    $ find $HOME/opt/OpenBLAS/lib/lib* -exec ln -s {} \;
+    $ ls
     libopenblas.a
     libopenblas_bobcatp-r0.2.20.dev.a
     libopenblas_bobcatp-r0.2.20.dev.so
     libopenblas.so
     libopenblas.so.0
 
-Next, I built Ohana with the configuration file pointing to my `$HOME/opt` directory.
+Next, I would build and install Ohana with the configuration file pointing to the `$HOME/opt` directory.
 
-    ~/src$ git clone https://github.com/jade-cheng/ohana.git
+    $ cd $HOME/src
+    $ git clone https://github.com/jade-cheng/ohana.git
     :
 
-    ~/src/ohana$ cat configure.mk
+    $ cd $HOME/src/ohana
+    $ cat configure.mk
     CXX            = g++
     OPENBLAS       = /home/jade/opt/OpenBLAS
     INSTALL_PREFIX = /home/jade/opt/ohana
 
-    ~/src/ohana$ make
+    $ make
     + src/convert/jade.main.cpp
     + bin/convert
     + src/cpax/jade.main.cpp
@@ -69,22 +78,31 @@ Next, I built Ohana with the configuration file pointing to my `$HOME/opt` direc
     + bin/filter
     + src/nemeco/jade.main.cpp
     + bin/nemeco
+    + src/neoscan/jade.main.cpp
+    + bin/neoscan
     + src/qpas/jade.main.cpp
     + bin/qpas
     + src/selscan/jade.main.cpp
     + bin/selscan
 
-I then copied the build output to my `$HOME/opt` directory and linked the binaries in my `$HOME/bin`.
 
-    $ ~/src/ohana$ mkdir -p $HOME/opt/ohana/bin
-    $ ~/src/ohana$ cp bin/* $HOME/opt/ohana/bin
+    $ make install
+    bin/convert -> /home/jade/opt/ohana/bin/convert
+    bin/cpax -> /home/jade/opt/ohana/bin/cpax
+    bin/filter -> /home/jade/opt/ohana/bin/filter
+    bin/nemeco -> /home/jade/opt/ohana/bin/nemeco
+    bin/neoscan -> /home/jade/opt/ohana/bin/neoscan
+    bin/qpas -> /home/jade/opt/ohana/bin/qpas
+    bin/selscan -> /home/jade/opt/ohana/bin/selscan
 
-    $ ~/bin$ find $HOME/opt/ohana/bin/* -exec ln -s {} \;
+I would then link the build output into `$HOME/bin`.
 
-    $ ~/bin$ ls
-    convert  cpax  filter  nemeco  qpas  selscan
+    $ cd $HOME/bin
+    $ find $HOME/opt/ohana/bin/* -exec ln -s {} \;
+    $ ls
+    convert  cpax  filter  nemeco  neoscan  qpas  selscan
 
-And Ohana is running.
+At this point, the Ohana should be able to run.
 
     $ cat foo.lgm
     2 4
@@ -117,7 +135,7 @@ And Ohana is running.
     9.9999999999999995e-07    3.9999928444325128e-01 8.0002925103174383e-01    5.9999957661128522e-01
 
 ## Question:
-I tried compiling OHANA and I got the following error.
+I tried compiling Ohana and I got the following error.
 
     :
     + src/convert/jade.main.cpp
@@ -131,11 +149,10 @@ I tried compiling OHANA and I got the following error.
     :
 
 ## Answer:
-It could be that you're using an older version of OpenBLAS. The current release is 0.2.19. I'm running 0.2.14.  You can find out this information:
+It could be that you're using an older version of OpenBLAS. I'm running 0.2.14.  You can find out this information here:
 
     $ cat /opt/OpenBLAS/include/openblas_config.h | grep OPENBLAS_VERSION
     #define OPENBLAS_VERSION " OpenBLAS 0.2.14 "
-
 
 It looks like they added the OPENBLAS_CONST definition (which is missing on your system) back in August of 2013, see:
 
@@ -166,7 +183,7 @@ Those linker errors seem to indicate that your OpenBLAS library doesn't provide 
     0000000000a2c420 T LAPACKE_dpotrf
     0000000000a2c4a0 T LAPACKE_dpotrf_work
 
-That makes me wonder if your OpenBLAS was compiled without a fortran compiler installed.  If I recall correctly, the OpenBLAS build system will compile and link the LAPACK functions only if fortran is installed, but even if it isn't, it still generates its libraries after printing a warning.  You can check if fortran is installed:
+That makes me wonder if your OpenBLAS was compiled without a fortran compiler installed.  The OpenBLAS build system will compile and link the LAPACK functions only if fortran is installed, but even if it isn't, it still generates its libraries after printing a warning.  You can check if fortran is installed:
 
     $ gfortran --version
     GNU Fortran (Ubuntu 4.8.4-2ubuntu1~14.04.3) 4.8.4
@@ -182,16 +199,17 @@ OpenBLAS installed through Ubuntu's repository fails with:
     undefined reference to `LAPACKE_dpotri'
 
 ## Answer:
-As of Nov 2016, OpenBLAS installed through the repository wasn't compiled with the LAPACK features.  I don't know why they chose to build it that way, but they did.
+As of Nov 2016, OpenBLAS, as installed through the Ubuntu repository, isn't compiled with the LAPACK features.  I don't know why they chose to build it that way, but they did.  Try building OpenBLAS yourself with the LAPACK features included.
 
 
 ## Question:
 My OpenBLAS directory structure is different.
 
-By default, OpenBLAS installs to a directory (in my case `/opt/OpenBLAS`) that contains three subdirectories: bin, lib, and include. For example, I see this on my systems:
+## Answer:
+By default, OpenBLAS installs to a directory (in my case `/opt/OpenBLAS`) that contains three subdirectories: `bin`, `lib`, and `include`.  For example, I see this on my systems:
 
-    $ find /opt/OpenBLAS/
-    /opt/OpenBLAS/
+    $ find /opt/OpenBLAS
+    /opt/OpenBLAS
     /opt/OpenBLAS/bin
     /opt/OpenBLAS/lib
     /opt/OpenBLAS/lib/cmake
@@ -212,8 +230,7 @@ By default, OpenBLAS installs to a directory (in my case `/opt/OpenBLAS`) that c
     /opt/OpenBLAS/include/lapacke_mangling.h
     /opt/OpenBLAS/include/lapacke.h
 
-
-Ohana's Makefile expects this directory structure and will fail if the lib or include subdirectories are not there.
+Ohana's Makefile expects this directory structure and will fail if the `lib` or `include` subdirectories are not there.
 
 ## Question:
 I failed to build OpenBLAS because the build system failed to detect xxx system's CPU correctly.
@@ -232,12 +249,15 @@ I looked at what CPU we have on xxx and found this:
     flags       : ... hypervisor lahf_lm abm sse4a 3dnowprefetch vmmcall
     :
 
-
 I then chose a similar-looking CPU, `AMD/BOBCAT`, from their list of supported targets (see TargetList.txt). There might be a better option, but regardless, I then ran make and make install with my `$HOME/opt` directory as the install prefix.
 
-    $ ~/src$ git clone https://github.com/xianyi/OpenBLAS.git
+    $ cd $HOME/src
+    $ git clone https://github.com/xianyi/OpenBLAS.git
     :
-    $ ~/src/OpenBLAS$ make PREFIX=$HOME/opt/OpenBLAS TARGET=BOBCAT
+    $ cd $HOME/src/OpenBLAS
+    $ make PREFIX=$HOME/opt/OpenBLAS TARGET=BOBCAT
     :
-    $ ~/src/OpenBLAS$ make PREFIX=$HOME/opt/OpenBLAS install
+    $ make PREFIX=$HOME/opt/OpenBLAS install
     :
+
+If you continue to run into trouble building OpenBLAS, try searching their forums for additional help.
