@@ -29,7 +29,7 @@ qpas g.dgm -k 3 -e 0.001 -qo q-unsupervised.matrix -fo f-unsupervised.matrix
 ~~~~
 
 ... it produces the following admixture plot:
-[[https://github.com/jade-cheng/ohana/doc/fg-1.png|alt=unsupervised]]
+[[https://github.com/jade-cheng/ohana/blob/master/doc/fg-1.png|alt=unsupervised]]
 
 
 But if I wanted to force all individuals to 100% except the last 10, i.e. reference populations plus 10 experimental samples, I'd supply the following file as my `-fg` option:
@@ -77,4 +77,4 @@ qpas g.dgm -k 3 -e 0.001 -fg fg.txt -qo q-supervised.matrix -fo f-supervised.mat
 ~~~~
 
 This produces the following admixture plot:
-[[https://github.com/jade-cheng/ohana/doc/fg-2.png|alt=supervised]]
+[[https://github.com/jade-cheng/ohana/blob/master/doc/fg-2.png|alt=supervised]]
