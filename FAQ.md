@@ -261,3 +261,45 @@ I then chose a similar-looking CPU, `AMD/BOBCAT`, from their list of supported t
     :
 
 If you continue to run into trouble building OpenBLAS, try searching their forums for additional help.
+
+## Question:
+When I try to run a program from `Ohana`, I receive an error from the system that indicates it cannot find `OpenBLAS`.  What might be wrong?
+
+## Answer:
+On Macs, the path to a shared library like OpenBLAS is stored within an executable itself, but in a standard UNIX environment, that path has to be configured through environment variables and configuration files. If it isn't configured correctly, a program will either report a missing library or accidentally link to the wrong library and then crash with a segmentation fault.
+
+In your case, I'd first check if the correct version of OpenBLAS is dynamically linking with Ohana. I'd do this with the ldd program:
+
+```
+$ cd $HOME/Applications/Ohana/bin
+$ ldd ./qpas | grep libopenblas
+    libopenblas.so.0 => /home/jade/Applications/OpenBLAS/lib/libopenblas.so.0 (0x00007f1e1f07f000)
+$ ./qpas --version
+ohana/qpas 0.0.6421.38825
+⋮
+```
+
+I'm guessing that when you run this command, libopenblas will appear as "not found" or (more likely) a path to a different OpenBLAS installation, e.g.
+
+```
+$ ldd ./qpas | grep libopenblas
+    libopenblas.so.0 => /usr/lib/x86_64-linux-gnu/libopenblas.so.0 (0x00007fa233c47000)
+```
+
+If that's the case, I'd first try setting the LD_LIBRARY_PATH environment variable to make the dynamic linker find the correct OpenBLAS directory:
+
+```
+$ export LD_LIBRARY_PATH=$HOME/Applications/OpenBLAS/lib
+$ ldd ./qpas | grep libopenblas
+    libopenblas.so.0 => /home/jade/Applications/OpenBLAS/lib/libopenblas.so.0 (0x00007f1e1f07f000)
+```
+
+If that works, you can make the setting stick by adding that command to your $HOME/.bashrc file.
+
+```
+$ tail ~/.bashrc
+⋮
+export LD_LIBRARY_PATH=$HOME/Applications/OpenBLAS/lib
+```
+
+There are other ways to configure the dynamic linker, but the steps above don't require super-user privileges and should work with installations in your home directory.
