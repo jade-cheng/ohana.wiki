@@ -303,3 +303,22 @@ export LD_LIBRARY_PATH=$HOME/Applications/OpenBLAS/lib
 ```
 
 There are other ways to configure the dynamic linker, but the steps above don't require super-user privileges and should work with installations in your home directory.
+
+## Question:
+How do I run `neoscan`?
+
+## Answer:
+For running neoscan, we use the following command:
+
+    neoscan ./full.dgm ./q.matrix ./f.matrix ./time.txt > ./neoscan.scan
+
+The "time.txt" file contains a vector of scalar values.  It captures the durations of selection.  It follows the sample order in the input data ("cleaned_data.ped" and "full.dgm").  For example, a current-day sample would have 0 years of selection, an ancient sample would have its age that many years of selection.  It looks something like this:
+
+    $ head -n 5 ./time.txt
+    100 1
+    115
+    93
+    117
+    61
+
+The selection scan's output follows the marker order in the input data ("cleaned_data.ped" and "full.dgm").  The last column "lle_ratio" is what we'd evaluate to identify selection outliers.
