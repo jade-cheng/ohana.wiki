@@ -322,3 +322,47 @@ The "time.txt" file contains a vector of scalar values.  It captures the duratio
     61
 
 The selection scan's output follows the marker order in the input data ("cleaned_data.ped" and "full.dgm").  The last column "lle_ratio" is what we'd evaluate to identify selection outliers.
+
+## Question:
+The programs segfault when I try to run them.  Do Ohana programs on a Linux system?
+
+## Answer:
+Yes, Ohana runs on Linux. From the beginning, Linux/Ubuntu has been our primary development machine and installation target. We want to pay attention to misconfigured path for the dynamic linker.
+
+On Macs, the path to a shared library like OpenBLAS is stored within an executable itself, but in a standard UNIX environment, that path has to be configured through environment variables and configuration files. If it isn't configured correctly, a program will either report a missing library or accidentally link to the wrong library and then crash with a segmentation fault.
+
+I'd first check if the correct version of OpenBLAS is dynamically linking with Ohana. I'd do this with the `ldd` program:
+
+```
+$ cd $HOME/Applications/Ohana/bin
+$ ldd ./qpas | grep libopenblas
+    libopenblas.so.0 => /home/jade/Applications/OpenBLAS/lib/libopenblas.so.0 (0x00007f1e1f07f000)
+$ ./qpas --version
+ohana/qpas 0.0.6421.38825
+⋮
+```
+
+I'm guessing that when you run this command, `libopenblas` will appear as "not found" or (more likely) a path to a different OpenBLAS installation, e.g.
+
+```
+$ ldd ./qpas | grep libopenblas
+    libopenblas.so.0 => /usr/lib/x86_64-linux-gnu/libopenblas.so.0 (0x00007fa233c47000)
+```
+
+If that's the case, I'd first try setting the `LD_LIBRARY_PATH` environment variable to make the dynamic linker find the correct OpenBLAS directory:
+
+```
+$ export LD_LIBRARY_PATH=$HOME/Applications/OpenBLAS/lib
+$ ldd ./qpas | grep libopenblas
+    libopenblas.so.0 => /home/jade/Applications/OpenBLAS/lib/libopenblas.so.0 (0x00007f1e1f07f000)
+```
+
+If that works, you can make the setting stick by adding that command to your `$HOME/.bashrc` file.
+
+```
+$ tail ~/.bashrc
+⋮
+export LD_LIBRARY_PATH=$HOME/Applications/OpenBLAS/lib
+```
+
+There are other ways to configure the dynamic linker, but the steps above don't require super-user privileges and should work with installations in your home directory.
