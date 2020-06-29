@@ -76,6 +76,8 @@ b d e
 c f g+h
 ```
 
+Please note the value of `h` is an arbitrary starting constant that serves to initialize the optimization algorithm. We recommend setting it to 10, but it will be automatically optimized by Ohana.
+
 With the `-cs` matrix constructed to reflect your selection hypothesis, we can now execute the `selscan` command and obtain the likelihood ratios:
 
 ```
