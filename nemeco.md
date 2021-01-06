@@ -23,29 +23,34 @@ We root the covariance matrix to avoid multiple likelihood optima and obtain `C'
     f-matrix                      the path to the frequency matrix
 
     OPTIONS
+    --ain,-ai                     indicates the next argument is the path to the
+                                  admixture graph input file; this option cannot
+                                  be specified with the --cin or --tin options
     --cin,-ci                     indicates the next argument is the path to the
                                   initial covariance matrix; this option cannot
-                                  be specified with the --tin option
+                                  be specified with the --ain or --tin options
     --cout,-co                    indicates the next argument is the path to the
                                   [k-1 x k-1] output covariance matrix
-    --epsilon,-e (1)              indicates the next argument is the epsilon
+    --epsilon,-e                  indicates the next argument is the epsilon
                                   value; i.e. the minimum difference between
                                   likelihood; this value must be greater than or
                                   equal to zero
+    --f-epsilon,-fe               indicates the next argument is the epsilon used
+                                  to clamp values of the allele frequency matrix
+                                  between (0 + fe) and (1 - fe); if unspecified,
+                                  this value defaults to 1.0e-6; the value must
+                                  be greater than 0.0 and less than 0.1
     --help,-h                     shows this help message
-    --max-iterations,-mi (100)    indicates the next argument is the maximum
+    --max-iterations,-mi          indicates the next argument is the maximum
                                   number of iterations to execute the algorithm;
                                   this value must be greater than zero
-    --max-time,-mt (60.0)         indicates the next argument is the maximum time
+    --max-time,-mt                indicates the next argument is the maximum time
                                   in seconds to execute the algorithm; this value
                                   must be greater than or equal to zero
-    --num-threads,-nt (1)         indicates the next argument is the number of
-                                  threads to request for OpenBLAS operations;
-                                  this value must be greater than zero
     --tin, -ti                    indicates the next argument is the path to the
                                   file that defines the input tree structure; the
                                   file is in Newick format; this option cannot
-                                  be specified with the --cin option
+                                  be specified with the --ain or --cin options
     --tout, -to                   indicates the next argument is the path to the
                                   output file containing the tree structure; the
                                   file is in Newick format; this option cannot be
@@ -98,4 +103,4 @@ We root the covariance matrix to avoid multiple likelihood optima and obtain `C'
     BUGS
     Report any bugs to Jade Cheng <info@jade-cheng.com>.
 
-    Copyright (c) 2015-2016 Jade Cheng
+    Copyright (c) 2015-2020 Jade Cheng
