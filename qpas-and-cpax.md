@@ -18,15 +18,23 @@ Leveraging the block structure of the hessian matrices for `Q` and `F`, we decom
                                   the file is determined based on the extension,
                                   .dgm (discrete genotype matrix) or
                                   .lgm (likelihood genotype matrix)
-
     OPTIONS
-    --epsilon,-e (0.001)          indicates the next argument is the epsilon
+    --epsilon,-e                  indicates the next argument is the epsilon
                                   value; i.e. the minimum difference between
                                   likelihood calculations per iteration; this
                                   value must be greater than or equal to zero
     --help,-h                     shows this help message and exits
+    --f-epsilon,-fe               indicates the next argument is the epsilon used
+                                  to clamp values of the allele frequency matrix
+                                  between (0 + fe) and (1 - fe); if unspecified,
+                                  this value defaults to 1.0e-6; the value must
+                                  be greater than 0.0 and less than 0.1
     --fin,-fi                     indicates the next argument is the path to the
-                                  initial F matrix
+                                  initial F matrix; this option cannot be used
+                                  with the --fin-force option
+    --fin-force,-fif              indicates the next argument is the path to a
+                                  portion of the initial F matrix; this option
+                                  cannot be used with the --fin option
     --fixed-f,-ff                 indicates the optimizer should not optimize the
                                   specified F matrix
     --fixed-q,-fq                 indicates the optimizer should not optimize the
@@ -34,21 +42,23 @@ Leveraging the block structure of the hessian matrices for `Q` and `F`, we decom
     --fout,-fo                    indicates the next argument is the path to the
                                   computed F matrix
     --force,-fg                   indicates the next argument is the path to a
-                                  file identifying an assignment of populations
+                                  file identifying an assignment of components
                                   for each individual and a range of Q values for
-                                  each population
+                                  each component
+    --frequency-bounds,-frb       indicates the algorithm applies bounds between
+                                  1 / (2n + 1) and 1 - (1 / (2n + 1)) for allele
+                                  frequencies, where n is the number of
+                                  individuals; without this flag, this bounds
+                                  are set to 0 and 1
     --ksize,-k                    indicates the next argument is the number of
-                                  populations; this value must be at least two
-    --max-iterations,-mi (none)   indicates the next argument is the maximum
+                                  components; this value must be at least one
+    --max-iterations,-mi          indicates the next argument is the maximum
                                   number of iterations to execute the algorithm;
                                   this value must be greater than or equal to
                                   zero
-    --max-time,-mt (none)         indicates the next argument is the maximum time
+    --max-time,-mt                indicates the next argument is the maximum time
                                   in seconds to execute the algorithm; this value
                                   must be greater than or equal to zero
-    --num-threads,-nt (1)         indicates the next argument is the number of
-                                  threads to request for OpenBLAS operations;
-                                  this value must be greater than zero
     --qin,-qi                     indicates the next argument is the path to the
                                   initial Q matrix
     --qout,-qo                    indicates the next argument is the path to the
