@@ -210,4 +210,4 @@ Leveraging the block structure of the hessian matrices for `Q` and `F`, we decom
     BUGS
     Report any bugs to Jade Cheng <info@jade-cheng.com>.
 
-    Copyright (c) 2015-2016 Jade Cheng
+    Copyright (c) 2015-2020 Jade Cheng
